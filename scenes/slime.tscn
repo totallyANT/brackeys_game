@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/slime.gd" id="1"]
+[ext_resource type="Texture2D" path="res://brackeys_platformer_assets/sprites/slime_green.png" id="2"]
+[ext_resource type="Texture2D" path="res://brackeys_platformer_assets/sprites/slime_purple.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="at_slime_green_0_1"]
+atlas = ExtResource("2")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_green_1_1"]
+atlas = ExtResource("2")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_green_2_1"]
+atlas = ExtResource("2")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_green_3_1"]
+atlas = ExtResource("2")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_green_2_2"]
+atlas = ExtResource("2")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_purple_0_1"]
+atlas = ExtResource("3")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_purple_1_1"]
+atlas = ExtResource("3")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_purple_2_1"]
+atlas = ExtResource("3")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_purple_3_1"]
+atlas = ExtResource("3")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="at_slime_purple_2_2"]
+atlas = ExtResource("3")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_slime_green_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_green_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_green_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_green_3_1")
+}],
+"loop": true,
+"name": &"green",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_slime_green_2_2")
+}],
+"loop": false,
+"name": &"green_hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_slime_purple_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_purple_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_purple_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_slime_purple_3_1")
+}],
+"loop": true,
+"name": &"purple",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_slime_purple_2_2")
+}],
+"loop": false,
+"name": &"purple_hit",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 11)
+
+[node name="Slime" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("frames")
+animation = &"green"
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.5)
+shape = SubResource("body")
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, -5)
+target_position = Vector2(9, 0)
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(7, -2)
+target_position = Vector2(0, 8)
