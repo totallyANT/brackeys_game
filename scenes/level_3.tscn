@@ -15,6 +15,8 @@
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/tap.wav" id="13"]
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/power_up.wav" id="14"]
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/explosion.wav" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="21"]
 
 [sub_resource type="RectangleShape2D" id="finish"]
 size = Vector2(12, 120)
@@ -245,7 +247,7 @@ kind = 1
 
 [node name="Slime5" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(1256, 144)
-kind = 1
+kind = 2
 
 [node name="Slime6" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(1368, 144)
@@ -269,7 +271,7 @@ kind = 1
 
 [node name="Slime11" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3016, 176)
-kind = 0
+kind = 2
 
 [node name="Slime12" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3128, 176)
@@ -282,6 +284,20 @@ kind = 1
 [node name="Slime14" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3768, 176)
 kind = 1
+
+[node name="Extras" type="Node2D" parent="."]
+
+[node name="Spikes1" parent="Extras" instance=ExtResource("20")]
+position = Vector2(1216, 144)
+
+[node name="Spikes2" parent="Extras" instance=ExtResource("20")]
+position = Vector2(2096, 160)
+
+[node name="Spikes3" parent="Extras" instance=ExtResource("20")]
+position = Vector2(2976, 176)
+
+[node name="Checkpoint" parent="Extras" instance=ExtResource("21")]
+position = Vector2(2048, 160)
 
 [node name="Finish" type="Area2D" parent="."]
 position = Vector2(3896, 176)
@@ -315,19 +331,24 @@ position = Vector2(56, 192)
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("11")
 volume_db = -12.0
+bus = &"Music"
 
 [node name="CoinSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("12")
 volume_db = -4.0
+bus = &"SFX"
 
 [node name="SquashSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13")
 volume_db = 0.0
+bus = &"SFX"
 
 [node name="FruitSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14")
 volume_db = -4.0
+bus = &"SFX"
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15")
 volume_db = -4.0
+bus = &"SFX"

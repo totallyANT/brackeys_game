@@ -15,6 +15,8 @@
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/tap.wav" id="13"]
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/power_up.wav" id="14"]
 [ext_resource type="AudioStream" path="res://brackeys_platformer_assets/sounds/explosion.wav" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/crumbling_platform.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="21"]
 
 [sub_resource type="RectangleShape2D" id="finish"]
 size = Vector2(12, 120)
@@ -59,6 +61,18 @@ theme_override_font_sizes/font_size = 8
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 text = "FINISH"
+
+[node name="Spiked" type="Label" parent="Hints"]
+offset_left = 2050.0
+offset_top = 92.0
+offset_right = 2150.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "SPIKED SLIMES HURT
+ROLL PAST THEM"
 
 [node name="Coins" type="Node2D" parent="."]
 
@@ -186,11 +200,6 @@ position = Vector2(2312, 208)
 travel = Vector2(0, -64)
 period = 4.5
 
-[node name="Platform4" parent="Platforms" instance=ExtResource("6")]
-position = Vector2(2392, 144)
-travel = Vector2(0, 64)
-period = 4.5
-
 [node name="Platform5" parent="Platforms" instance=ExtResource("6")]
 position = Vector2(2472, 208)
 travel = Vector2(0, -64)
@@ -224,7 +233,7 @@ kind = 1
 
 [node name="Slime7" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(2152, 192)
-kind = 0
+kind = 2
 
 [node name="Slime8" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(2600, 160)
@@ -236,7 +245,7 @@ kind = 1
 
 [node name="Slime10" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3176, 176)
-kind = 0
+kind = 2
 
 [node name="Slime11" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3272, 176)
@@ -245,6 +254,17 @@ kind = 1
 [node name="Slime12" parent="Slimes" instance=ExtResource("7")]
 position = Vector2(3384, 176)
 kind = 1
+
+[node name="Extras" type="Node2D" parent="."]
+
+[node name="Crumbling1" parent="Extras" instance=ExtResource("20")]
+position = Vector2(1144, 192)
+
+[node name="Crumbling2" parent="Extras" instance=ExtResource("20")]
+position = Vector2(2392, 176)
+
+[node name="Checkpoint" parent="Extras" instance=ExtResource("21")]
+position = Vector2(1336, 192)
 
 [node name="Finish" type="Area2D" parent="."]
 position = Vector2(3448, 176)
@@ -278,19 +298,24 @@ position = Vector2(56, 192)
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("11")
 volume_db = -12.0
+bus = &"Music"
 
 [node name="CoinSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("12")
 volume_db = -4.0
+bus = &"SFX"
 
 [node name="SquashSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("13")
 volume_db = 0.0
+bus = &"SFX"
 
 [node name="FruitSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14")
 volume_db = -4.0
+bus = &"SFX"
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15")
 volume_db = -4.0
+bus = &"SFX"

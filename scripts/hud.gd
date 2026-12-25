@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Score, coins and hearts at the top left, the level at the top right, and the end-of-run panel.
+## Score, coins and hearts at the top left, the level and time at the top right, and the end-of-run panel.
 
 const HEART: Array[String] = [
 	".XX.XX.",
@@ -18,6 +18,8 @@ var _hearts := Player.MAX_HEARTS
 @onready var _score_label: Label = $Tallies/Score
 @onready var _coins_label: Label = $Tallies/Coins
 @onready var _level_label: Label = $Level
+@onready var _time_label: Label = $Time
+@onready var _medals: MedalRow = $EndScreen/Panel/Lines/Medals
 @onready var _hearts_view: Control = $Tallies/Hearts
 @onready var _end_screen: Control = $EndScreen
 @onready var _title: Label = $EndScreen/Panel/Lines/Title
@@ -28,6 +30,7 @@ var _hearts := Player.MAX_HEARTS
 func _ready() -> void:
 	_hearts_view.draw.connect(_draw_hearts)
 	_end_screen.hide()
+	_medals.hide()
 
 
 func set_level(number: int) -> void:
@@ -42,15 +45,34 @@ func set_coins(coins: int, total: int) -> void:
 	_coins_label.text = "COINS %d/%d" % [coins, total]
 
 
+func set_time(seconds: float) -> void:
+	_time_label.text = Progress.format_time(seconds)
+
+
+func set_medals(medals: Array[bool]) -> void:
+	_medals.show_medals(medals)
+	_medals.show()
+
+
 func set_hearts(hearts: int) -> void:
 	_hearts = hearts
 	_hearts_view.queue_redraw()
 
 
-func show_end(title: String, hint: String, score: int, coins: int, total: int) -> void:
+func show_boss(health: int, max_health: int) -> void:
+	$Boss/Bar.max_value = max_health
+	$Boss/Bar.value = health
+	$Boss.visible = health > 0
+
+
+func hide_end() -> void:
+	_end_screen.hide()
+
+
+func show_end(title: String, hint: String, score: int, coins: int, total: int, time: float) -> void:
 	_title.text = title
 	_hint.text = hint
-	_summary.text = "SCORE %d\nCOINS %d/%d" % [score, coins, total]
+	_summary.text = "SCORE %d\nCOINS %d/%d\nTIME %s" % [score, coins, total, Progress.format_time(time)]
 	_end_screen.show()
 
 

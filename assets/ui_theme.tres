@@ -1,0 +1,98 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="1"]
+[ext_resource type="FontFile" path="res://brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.07, 0.07, 0.14, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.8, 0.2, 1)
+content_margin_left = 40.0
+content_margin_top = 32.0
+content_margin_right = 40.0
+content_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.16, 0.16, 0.28, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05, 0.05, 0.1, 1)
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.24, 0.24, 0.42, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05, 0.05, 0.1, 1)
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+bg_color = Color(0.1, 0.1, 0.16, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05, 0.05, 0.1, 1)
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.8, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.05, 0.05, 0.1, 1)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(1, 0.8, 0.2, 1)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 24
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 8
+Title/base_type = &"Label"
+Title/fonts/font = ExtResource("2")
+Title/font_sizes/font_size = 40
+Button/colors/font_focus_color = Color(1, 0.8, 0.2, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.55, 1)
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("hover")
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("focus")
+CheckButton/styles/normal = SubResource("normal")
+CheckButton/styles/hover = SubResource("hover")
+CheckButton/styles/pressed = SubResource("normal")
+CheckButton/styles/hover_pressed = SubResource("hover")
+CheckButton/styles/focus = SubResource("focus")
+HSlider/styles/slider = SubResource("track")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/styles/focus = SubResource("focus")
+PanelContainer/styles/panel = SubResource("panel")
+VBoxContainer/constants/separation = 16
+HBoxContainer/constants/separation = 16

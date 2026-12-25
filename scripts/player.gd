@@ -23,6 +23,8 @@ const HURT_LOCK := 0.3
 const INVINCIBLE_TIME := 1.0
 ## Physics frames for which having been above a slime still counts as a stomp.
 const STOMP_MEMORY := 5
+const DUST_FALL_SPEED := 180.0
+const SHAKE_FADE := 20.0
 const KNOCKBACK := Vector2(140, -160)
 
 ## Falling below this height is fatal.
@@ -40,10 +42,24 @@ var _roll_cooldown := 0.0
 var _hurt_left := 0.0
 var _invincible_left := 0.0
 var _recent_heights: Array[float] = []
+var _shake := 0.0
+## A spring launch always goes to full height, unlike a jump.
+var _sprung := false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _camera: Camera2D = $Camera
+@onready var _dust: CPUParticles2D = $Dust
 @onready var _jump_sound: AudioStreamPlayer = $JumpSound
 @onready var _hurt_sound: AudioStreamPlayer = $HurtSound
+
+
+func _ready() -> void:
+	Progress.dress(_sprite, Progress.equipped_knight())
+
+
+func _process(delta: float) -> void:
+	_shake = move_toward(_shake, 0.0, SHAKE_FADE * delta)
+	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
 
 
 func _physics_process(delta: float) -> void:
@@ -57,7 +73,13 @@ func _physics_process(delta: float) -> void:
 	elif _hurt_left <= 0.0:
 		_handle_controls(delta)
 
+	var fall_speed := velocity.y
+	var was_on_floor := is_on_floor()
 	move_and_slide()
+	if is_on_floor():
+		_sprung = false
+		if not was_on_floor and fall_speed > DUST_FALL_SPEED:
+			_dust.restart()
 	_recent_heights.append(global_position.y)
 	if _recent_heights.size() > STOMP_MEMORY:
 		_recent_heights.pop_front()
@@ -86,9 +108,12 @@ func bounce() -> void:
 	velocity.y = STOMP_BOUNCE
 
 
-func take_hit(from_x: float) -> void:
-	if not can_touch_enemies() or _invincible_left > 0.0:
+## Rolling dodges slimes, but not hazards that pass through_roll.
+func take_hit(from_x: float, through_roll := false) -> void:
+	if is_dead or has_won or _invincible_left > 0.0 or (is_rolling() and not through_roll):
 		return
+	_roll_left = 0.0
+	shake(4.0)
 	hearts -= 1
 	health_changed.emit(hearts)
 	var away := signf(global_position.x - from_x)
@@ -110,6 +135,35 @@ func heal() -> bool:
 	hearts += 1
 	health_changed.emit(hearts)
 	return true
+
+
+func spring(speed: float) -> void:
+	velocity.y = -speed
+	_sprung = true
+	_roll_left = 0.0
+	_coyote = 0.0
+	_jump_sound.play()
+
+
+func shake(strength: float) -> void:
+	if Progress.screen_effects:
+		_shake = maxf(_shake, strength)
+
+
+## Back on their feet at a checkpoint, with full hearts.
+func respawn(at: Vector2) -> void:
+	global_position = at
+	velocity = Vector2.ZERO
+	hearts = MAX_HEARTS
+	health_changed.emit(hearts)
+	is_dead = false
+	_hurt_left = 0.0
+	_jump_buffer = 0.0
+	_invincible_left = INVINCIBLE_TIME
+	_recent_heights.clear()
+	show()
+	set_physics_process(true)
+	_camera.reset_smoothing()
 
 
 func win() -> void:
@@ -138,7 +192,7 @@ func _handle_controls(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		_jump_sound.play()
 	# Letting go early makes a shorter jump.
-	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+	if Input.is_action_just_released("jump") and velocity.y < 0.0 and not _sprung:
 		velocity.y *= 0.5
 
 	if is_rolling():
@@ -149,6 +203,7 @@ func _handle_controls(delta: float) -> void:
 	if Input.is_action_just_pressed("roll") and is_on_floor() and _roll_cooldown <= 0.0:
 		_roll_left = ROLL_TIME
 		_roll_cooldown = ROLL_TIME + ROLL_COOLDOWN
+		_dust.restart()
 		velocity.x = ROLL_SPEED * _facing
 		return
 
